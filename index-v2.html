@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamana Miel — Miel de Kabylie livré en France</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --honey: #E8920A;
+  --honey-light: #F5B03A;
+  --honey-pale: #FEF3DC;
+  --honey-bg: #FFFBF2;
+  --amber: #C47B08;
+  --forest: #2D5016;
+  --forest-light: #3D6B1F;
+  --text: #1C1209;
+  --text-mid: #5C4A2A;
+  --text-soft: #9C8460;
+  --white: #FFFFFF;
+  --border: rgba(232, 146, 10, 0.18);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Nunito', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--honey-bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,251,242,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2.5rem;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-bee {
+  font-size: 1.4rem;
+}
+
+.logo strong { color: var(--honey); }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+nav a:hover { background: var(--honey-pale); color: var(--honey); }
+
+.nav-btn {
+  background: var(--honey) !important;
+  color: white !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 20px !important;
+  font-weight: 600 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-btn:hover { background: var(--amber) !important; }
+
+/* ── HERO BANNER ── */
+.hero {
+  background: linear-gradient(135deg, #FFF8E8 0%, #FEF0CC 50%, #FCEAB8 100%);
+  padding: 4rem 2.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: auto;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--honey);
+  margin-bottom: 1.2rem;
+}
+
+.hero-eyebrow span { color: var(--text-soft); font-weight: 400; }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--honey);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-mid);
+  max-width: 440px;
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+
+.trust-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.chip {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip-icon { font-size: 0.9rem; }
+
+.hero-ctas {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 25px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-honey {
+  background: var(--honey);
+  color: white;
+}
+
+.btn-honey:hover { background: var(--amber); transform: translateY(-1px); }
+
+.btn-outline {
+  background: white;
+  color: var(--honey);
+  border: 1.5px solid var(--honey);
+}
+
+.btn-outline:hover { background: var(--honey-pale); }
+
+/* Hero visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.jar-main {
+  width: 260px;
+  filter: drop-shadow(0 16px 40px rgba(200, 130, 10, 0.25));
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.floating-badge {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  white-space: nowrap;
+}
+
+.badge-labo { top: 20px; left: -20px; color: var(--forest); }
+.badge-labo .b-label { font-weight: 400; color: var(--text-soft); font-size: 0.68rem; display: block; }
+
+.badge-pure { bottom: 30px; right: -15px; color: var(--honey); }
+.badge-pure .b-label { font-weight: 400; color: var(--text-soft); font-size: 0.68rem; display: block; }
+
+/* ── REASSURANCE STRIP ── */
+.strip {
+  background: var(--forest);
+  padding: 1rem 2.5rem;
+}
+
+.strip-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.strip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.strip-icon { font-size: 1rem; }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4.5rem 2.5rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--honey-pale);
+  color: var(--amber);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.section-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.7rem;
+}
+
+.section-header h2 em { font-style: italic; color: var(--honey); }
+
+.section-header p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── PRODUITS ── */
+.produits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.produit-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.produit-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(200, 130, 10, 0.12);
+}
+
+.produit-card.featured {
+  border-color: var(--honey);
+  border-width: 2px;
+  position: relative;
+}
+
+.badge-top {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--honey);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.card-img-area {
+  height: 190px;
+  background: linear-gradient(160deg, var(--honey-pale) 0%, #FDECC0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-img-area svg {
+  transition: transform 0.3s;
+}
+
+.produit-card:hover .card-img-area svg {
+  transform: scale(1.06) translateY(-4px);
+}
+
+.card-body {
+  padding: 1.4rem 1.3rem 1.5rem;
+}
+
+.card-size-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--honey);
+  margin-bottom: 0.3rem;
+}
+
+.card-name {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-price {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-price small {
+  font-size: 1rem;
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--honey);
+  color: white;
+  transition: background 0.2s;
+}
+
+.card-btn:hover { background: var(--amber); }
+.card-btn.outline {
+  background: var(--honey-pale);
+  color: var(--honey);
+}
+.card-btn.outline:hover { background: var(--honey); color: white; }
+
+/* ── WHY US ── */
+.why-bg {
+  background: linear-gradient(180deg, var(--honey-bg) 0%, #FEF6E4 100%);
+  padding: 1px 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.why-visual {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.why-visual-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cert-dot {
+  width: 10px; height: 10px;
+  background: #4CAF50;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(76, 175, 80, 0.1); }
+}
+
+.cert-title { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.cert-sub { font-size: 0.75rem; color: var(--text-soft); }
+
+.cert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+.cert-row:last-child { border-bottom: none; }
+.cert-label { color: var(--text-mid); }
+.cert-val { font-weight: 700; }
+.cert-val.ok { color: #4CAF50; }
+.cert-val.gold { color: var(--honey); }
+
+.cert-stamp {
+  margin-top: 0.5rem;
+  background: var(--honey-pale);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.why-points {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.why-point {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.why-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.why-icon.honey { background: var(--honey-pale); }
+.why-icon.green { background: #E8F5E0; }
+.why-icon.blue { background: #E3F0FB; }
+.why-icon.purple { background: #F0EBF8; }
+
+.why-text h4 {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.why-text p {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ── ORIGINE KABYLE ── */
+.origine-bg {
+  background: var(--forest);
+  padding: 1px 0;
+}
+
+.origine-bg .section-header h2 { color: white; }
+.origine-bg .section-header p { color: rgba(255,255,255,0.6); }
+.origine-bg .tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+
+.origine-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.origine-text { color: rgba(255,255,255,0.85); }
+
+.origine-text p {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 1.2rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.origine-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.fact-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.fact-val {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--honey-light);
+  display: block;
+}
+
+.fact-lbl {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.1rem;
+}
+
+.origine-map-area {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── TEMOIGNAGES ── */
+.temoignages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.temoignage {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+.stars {
+  color: var(--honey);
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.temoignage-text {
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.temoignage-author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.author-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--honey-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--honey);
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-weight: 700;
+  font-size: 0.83rem;
+  color: var(--text);
+}
+
+.author-city {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+/* ── CTA FINAL ── */
+.cta-section {
+  background: linear-gradient(135deg, var(--honey) 0%, var(--amber) 100%);
+  padding: 4rem 2.5rem;
+  text-align: center;
+  color: white;
+}
+
+.cta-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 0.8rem;
+}
+
+.cta-section p {
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+
+.btn-white {
+  background: white;
+  color: var(--honey);
+  font-weight: 700;
+}
+
+.btn-white:hover { background: var(--honey-pale); }
+
+.whatsapp-num {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #1A1209;
+  padding: 3rem 2.5rem 1.8rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 1.5rem;
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.footer-brand strong { color: var(--honey-light); }
+
+.footer-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  max-width: 240px;
+}
+
+.footer-col h5 {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--honey-light); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  nav { padding: 0.8rem 1.2rem; }
+  nav ul li:not(:last-child) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  .hero-visual { display: none; }
+  .produits-grid, .temoignages-grid { grid-template-columns: 1fr; }
+  .why-grid, .origine-content { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .section { padding: 3rem 1.5rem; }
+  .strip { padding: 0.8rem 1.5rem; }
+  .strip-item { font-size: 0.75rem; }
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero > * { animation: fadeUp 0.7s ease both; }
+.hero > *:nth-child(1) { animation-delay: 0.05s; }
+.hero > *:nth-child(2) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-bee">🍯</span>
+    Yamana <strong>Miel</strong>
+  </a>
+  <ul>
+    <li><a href="#produits">Nos miels</a></li>
+    <li><a href="#pourquoi">Pourquoi nous</a></li>
+    <li><a href="#origine">Notre terroir</a></li>
+    <li>
+      <a href="https://wa.me/33745678901" class="nav-btn">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+        Commander
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="background: linear-gradient(160deg, #FFF8E6 0%, #FEF1CC 100%); padding: 1px 0;">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">
+        🐝 Direct de Tizi Ouzou <span>· Livré en France</span>
+      </div>
+      <h1>Le vrai miel<br>de <em>Kabylie</em>,<br>chez vous en France</h1>
+      <p class="hero-sub">Récolté dans les montagnes du Djurdjura par notre famille, analysé en laboratoire, expédié directement jusqu'à votre porte. 100% authentique, 0% intermédiaire.</p>
+
+      <div class="trust-chips">
+        <div class="chip"><span class="chip-icon">🔬</span> Analysé en labo par ruche</div>
+        <div class="chip"><span class="chip-icon">❄️</span> Extrait à froid</div>
+        <div class="chip"><span class="chip-icon">📍</span> Tizi Ouzou, Haute Kabylie</div>
+        <div class="chip"><span class="chip-icon">✅</span> 0% sucre ajouté</div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#produits" class="btn btn-honey">Voir nos miels</a>
+        <a href="#pourquoi" class="btn btn-outline">Pourquoi nous faire confiance ?</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Main jar illustration -->
+      <svg class="jar-main" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Jar shadow -->
+        <ellipse cx="110" cy="268" rx="65" ry="10" fill="#E8920A" opacity="0.15"/>
+        <!-- Jar body -->
+        <rect x="28" y="70" width="164" height="178" rx="22" fill="#F5B03A"/>
+        <!-- Honey depth -->
+        <rect x="28" y="70" width="164" height="178" rx="22" fill="url(#honeyGrad)"/>
+        <!-- Jar shine -->
+        <ellipse cx="68" cy="145" rx="14" ry="42" fill="white" opacity="0.22"/>
+        <!-- Label background -->
+        <rect x="38" y="110" width="144" height="110" rx="10" fill="white" opacity="0.18"/>
+        <!-- Label text -->
+        <text x="110" y="155" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="white" opacity="0.7">Yamana</text>
+        <text x="110" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="white" opacity="0.5" letter-spacing="3">MIEL</text>
+        <text x="110" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="white" opacity="0.4">KABYLIE</text>
+        <!-- Neck -->
+        <rect x="48" y="44" width="124" height="32" rx="8" fill="#C47B08"/>
+        <!-- Lid -->
+        <rect x="38" y="28" width="144" height="24" rx="8" fill="#3D6B1F"/>
+        <!-- Lid shine -->
+        <rect x="52" y="32" width="60" height="6" rx="3" fill="white" opacity="0.15"/>
+        <!-- Honey drip -->
+        <path d="M136 248 Q138 256 137 264 Q136 268 134 270 Q132 272 132 268 Q132 264 132 258 Q132 250 134 248 Z" fill="#F5B03A" opacity="0.7"/>
+        <defs>
+          <linearGradient id="honeyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5B03A" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#C47B08" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="floating-badge badge-labo">
+        <span class="b-label">Certifié laboratoire</span>
+        ✅ Lot 2024-TZ01 · Conforme
+      </div>
+
+      <div class="floating-badge badge-pure">
+        <span class="b-label">Pureté</span>
+        100% Naturel · Brut
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP DE RÉASSURANCE -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><span class="strip-icon">🚚</span> Livraison en France · Colissimo</div>
+    <div class="strip-item"><span class="strip-icon">💬</span> Commande via WhatsApp · Réponse rapide</div>
+    <div class="strip-item"><span class="strip-icon">🏔️</span> Récolte familiale · Kabylie</div>
+    <div class="strip-item"><span class="strip-icon">🔬</span> Analyses labo certifiées</div>
+    <div class="strip-item"><span class="strip-icon">🛡️</span> Satisfait ou remboursé</div>
+  </div>
+</div>
+
+<!-- PRODUITS -->
+<div id="produits">
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">Nos miels</div>
+      <h2>Choisissez votre <em>format</em></h2>
+      <p>Récolte Mars 2026 · Lot 2024-TZ01 · Haute Kabylie, Tizi Ouzou</p>
+    </div>
+
+    <div class="produits-grid">
+
+      <!-- 250g -->
+      <div class="produit-card">
+        <div class="card-img-area">
+          <svg width="100" height="130" viewBox="0 0 100 130" fill="none">
+            <ellipse cx="50" cy="126" rx="28" ry="5" fill="#E8920A" opacity="0.15"/>
+            <rect x="16" y="30" width="68" height="84" rx="12" fill="#F5B03A"/>
+            <rect x="16" y="30" width="68" height="84" rx="12" fill="url(#g1)"/>
+            <ellipse cx="31" cy="70" rx="7" ry="22" fill="white" opacity="0.2"/>
+            <rect x="22" y="50" width="56" height="50" rx="6" fill="white" opacity="0.12"/>
+            <text x="50" y="82" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="white" opacity="0.6">Yamana</text>
+            <rect x="24" y="18" width="52" height="16" rx="5" fill="#C47B08"/>
+            <rect x="18" y="8" width="64" height="14" rx="5" fill="#3D6B1F"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5B03A" stop-opacity="0"/><stop offset="100%" stop-color="#C47B08" stop-opacity="0.3"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-size-tag">Format découverte</div>
+          <div class="card-name">250 grammes</div>
+          <div class="card-desc">Idéal pour goûter. Parfait pour offrir ou découvrir notre miel kabyle pour la première fois.</div>
+          <div class="card-footer">
+            <div class="card-price">12 <small>€</small></div>
+            <a href="https://wa.me/33745678901?text=Bonjour, je souhaite commander le format 250g de miel Yamana" class="card-btn outline">Commander →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 500g featured -->
+      <div class="produit-card featured">
+        <div class="badge-top">⭐ Le plus commandé</div>
+        <div class="card-img-area">
+          <svg width="110" height="145" viewBox="0 0 110 145" fill="none">
+            <ellipse cx="55" cy="140" rx="34" ry="6" fill="#E8920A" opacity="0.15"/>
+            <rect x="14" y="32" width="82" height="98" rx="14" fill="#F5B03A"/>
+            <rect x="14" y="32" width="82" height="98" rx="14" fill="url(#g2)"/>
+            <ellipse cx="31" cy="80" rx="8" ry="26" fill="white" opacity="0.2"/>
+            <rect x="22" y="56" width="66" height="58" rx="7" fill="white" opacity="0.12"/>
+            <text x="55" y="92" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="white" opacity="0.65">Yamana</text>
+            <rect x="22" y="18" width="66" height="18" rx="6" fill="#C47B08"/>
+            <rect x="15" y="6" width="80" height="16" rx="6" fill="#3D6B1F"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5B03A" stop-opacity="0"/><stop offset="100%" stop-color="#C47B08" stop-opacity="0.3"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-size-tag">Format familial</div>
+          <div class="card-name">500 grammes</div>
+          <div class="card-desc">Le format préféré de nos clients. Pour toute la famille, au quotidien. Le vrai goût de Kabylie.</div>
+          <div class="card-footer">
+            <div class="card-price">22 <small>€</small></div>
+            <a href="https://wa.me/33745678901?text=Bonjour, je souhaite commander le format 500g de miel Yamana" class="card-btn">Commander →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1kg -->
+      <div class="produit-card">
+        <div class="card-img-area">
+          <svg width="120" height="155" viewBox="0 0 120 155" fill="none">
+            <ellipse cx="60" cy="150" rx="40" ry="7" fill="#E8920A" opacity="0.15"/>
+            <rect x="12" y="34" width="96" height="106" rx="16" fill="#F5B03A"/>
+            <rect x="12" y="34" width="96" height="106" rx="16" fill="url(#g3)"/>
+            <ellipse cx="30" cy="86" rx="9" ry="30" fill="white" opacity="0.2"/>
+            <rect x="21" y="60" width="78" height="64" rx="8" fill="white" opacity="0.12"/>
+            <text x="60" y="100" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="18" fill="white" opacity="0.65">Yamana</text>
+            <rect x="22" y="18" width="76" height="20" rx="7" fill="#C47B08"/>
+            <rect x="14" y="5" width="92" height="18" rx="7" fill="#3D6B1F"/>
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F5B03A" stop-opacity="0"/><stop offset="100%" stop-color="#C47B08" stop-opacity="0.3"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-size-tag">Format prestige</div>
+          <div class="card-name">1 kilogramme</div>
+          <div class="card-desc">Pour les vrais amateurs. Meilleur rapport qualité-prix. Livré avec certificat d'analyse.</div>
+          <div class="card-footer">
+            <div class="card-price">38 <small>€</small></div>
+            <a href="https://wa.me/33745678901?text=Bonjour, je souhaite commander le format 1kg de miel Yamana" class="card-btn outline">Commander →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- POURQUOI NOUS FAIRE CONFIANCE -->
+<div class="why-bg" id="pourquoi">
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">Confiance & transparence</div>
+      <h2>Pourquoi nous faire <em>confiance</em> ?</h2>
+      <p>On sait que commander du miel en ligne, ça demande de la confiance. Voilà pourquoi on mise tout sur la transparence.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-visual-header">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-title">Certificat d'analyse — Lot 2024-TZ01</div>
+            <div class="cert-sub">Récolte Mars 2026 · Haute Kabylie</div>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Sucre ajouté</span>
+          <span class="cert-val ok">0% — Aucun</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Pureté florale</span>
+          <span class="cert-val ok">100% confirmé</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Chauffage</span>
+          <span class="cert-val ok">Non chauffé ✓</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Additifs</span>
+          <span class="cert-val ok">Zéro additif</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Lot analysé</span>
+          <span class="cert-val gold">20 kg — Validé</span>
+        </div>
+        <div class="cert-row">
+          <span class="cert-label">Origine</span>
+          <span class="cert-val gold">Tizi Ouzou, Djurdjura</span>
+        </div>
+        <div class="cert-stamp">
+          🔬 Analyse par ruche · Résultat : CONFORME
+        </div>
+      </div>
+
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-icon honey">🏔️</div>
+          <div class="why-text">
+            <h4>Famille kabyle, ruches familiales</h4>
+            <p>Ce n'est pas une marque anonyme. C'est une famille de Tizi Ouzou qui élève ses abeilles depuis des générations, dans les forêts du Djurdjura.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon green">🔬</div>
+          <div class="why-text">
+            <h4>Chaque ruche analysée individuellement</h4>
+            <p>Avant chaque récolte, chaque ruche est testée séparément. On ne mélange pas, on ne compromet pas. Ce qui n'est pas conforme ne part pas.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon blue">❄️</div>
+          <div class="why-text">
+            <h4>Extrait à froid, brut, non filtré</h4>
+            <p>Pas de chaleur, pas de traitement industriel. Toutes les enzymes, les arômes et les bienfaits du miel de montagne sont préservés.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-icon purple">💬</div>
+          <div class="why-text">
+            <h4>On vous répond directement sur WhatsApp</h4>
+            <p>Pas de formulaire, pas de délai. Vous parlez directement à la famille. Questions, commandes, suivi — tout passe par WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORIGINE -->
+<div class="origine-bg" id="origine">
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">Notre terroir</div>
+      <h2>Au cœur du <em>Djurdjura</em></h2>
+      <p>Un miel qui porte en lui l'âme de la montagne kabyle — les chênes, le thym sauvage, les fleurs de haute altitude.</p>
+    </div>
+
+    <div class="origine-content">
+      <div class="origine-text">
+        <p>Nos ruches sont installées à plus de 1 200 mètres d'altitude, dans les forêts préservées de Haute Kabylie. Loin de toute agriculture intensive, de tout pesticide, de tout compromis.</p>
+        <p>La flore sauvage du Djurdjura — thym, romarin, chênes, euphorbe, fleurs de montagne — donne au miel ses arômes uniques, que vous ne trouverez nulle part ailleurs.</p>
+        <p>Chaque récolte est limitée. On ne force pas la production. On prend ce que la nature offre, avec respect.</p>
+
+        <div class="origine-facts">
+          <div class="fact-box">
+            <span class="fact-val">1 200 m</span>
+            <span class="fact-lbl">Altitude des ruches</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-val">Tizi Ouzou</span>
+            <span class="fact-lbl">Wilaya d'origine</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-val">Mars 2026</span>
+            <span class="fact-lbl">Dernière récolte</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-val">20 kg</span>
+            <span class="fact-lbl">Lot actuel disponible</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="origine-map-area">
+        <svg viewBox="0 0 340 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="340" fill="rgba(0,0,0,0)"/>
+          <!-- Algeria simplified -->
+          <path d="M70 50 L270 50 L295 100 L305 170 L290 240 L250 285 L200 305 L160 308 L120 300 L80 265 L55 210 L45 150 L50 100 Z"
+            fill="rgba(61,107,31,0.12)" stroke="rgba(61,107,31,0.4)" stroke-width="1.5"/>
+          <!-- Northern Algeria highlight -->
+          <path d="M70 50 L270 50 L285 100 L270 130 L200 140 L130 135 L80 120 L60 90 Z"
+            fill="rgba(245,176,58,0.08)" stroke="rgba(245,176,58,0.2)" stroke-width="1"/>
+          <!-- Kabylie region -->
+          <ellipse cx="168" cy="110" rx="48" ry="34" fill="rgba(232,146,10,0.18)" stroke="rgba(232,146,10,0.5)" stroke-width="1.5"/>
+          <!-- Mountains stylized -->
+          <path d="M134 122 L148 100 L162 122" stroke="rgba(245,176,58,0.6)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path d="M152 124 L170 96 L188 124" stroke="rgba(245,176,58,0.6)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path d="M180 122 L192 106 L204 122" stroke="rgba(245,176,58,0.5)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <!-- Pin -->
+          <circle cx="168" cy="110" r="10" fill="#E8920A" opacity="0.95"/>
+          <circle cx="168" cy="110" r="5" fill="white" opacity="0.9"/>
+          <circle cx="168" cy="110" r="18" stroke="#E8920A" stroke-width="1" opacity="0.35"/>
+          <circle cx="168" cy="110" r="28" stroke="#E8920A" stroke-width="0.5" opacity="0.15"/>
+          <!-- Label -->
+          <text x="168" y="156" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="rgba(245,176,58,0.95)">Tizi Ouzou</text>
+          <text x="168" y="170" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="2">HAUTE KABYLIE</text>
+          <!-- Country label -->
+          <text x="168" y="230" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.2)" letter-spacing="3">ALGÉRIE</text>
+          <!-- Distance indicator -->
+          <text x="168" y="290" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(245,176,58,0.5)">↓ Livré en France</text>
+          <text x="168" y="304" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.25)">Colissimo · Suivi en temps réel</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TÉMOIGNAGES -->
+<div>
+  <div class="section">
+    <div class="section-header">
+      <div class="tag">Ce qu'ils disent</div>
+      <h2>Clients de la <em>communauté</em></h2>
+      <p>Des Kabyles, des Algériens, des familles installées en France — voilà ce qu'ils pensent.</p>
+    </div>
+
+    <div class="temoignages-grid">
+      <div class="temoignage">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">« Enfin un miel qui goûte vraiment comme le miel de ma mère à Ath Douala. J'en commande tous les 3 mois. Mes enfants adorent. »</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">NA</div>
+          <div>
+            <div class="author-name">Nadia A.</div>
+            <div class="author-city">Lyon · Cliente depuis 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">« Le certificat d'analyse m'a convaincu. J'avais peur d'acheter du miel soi-disant "kabyle" coupé au sucre. Celui-là, c'est le vrai. »</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">KM</div>
+          <div>
+            <div class="author-name">Karim M.</div>
+            <div class="author-city">Paris · Format 1 kg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage">
+        <div class="stars">★★★★★</div>
+        <p class="temoignage-text">« Super réactivité sur WhatsApp, livraison en 3 jours. Le miel est sublime, fort en goût, on sent vraiment les fleurs de montagne. »</p>
+        <div class="temoignage-author">
+          <div class="author-avatar">SB</div>
+          <div>
+            <div class="author-name">Samira B.</div>
+            <div class="author-city">Marseille · Commande répétée</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <h2>Prêt à goûter le vrai miel de Kabylie ?</h2>
+  <p>Envoyez-nous un message sur WhatsApp. On vous répond en quelques minutes et on prépare votre commande.</p>
+  <a href="https://wa.me/33745678901?text=Bonjour, je souhaite commander du miel Yamana de Kabylie" class="btn btn-white">
+    <svg width="18" height="18" fill="#E8920A" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+    Commander sur WhatsApp
+  </a>
+  <span class="whatsapp-num">+33 7 45 67 89 01 · Livraison Colissimo toute la France</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🍯 Yamana <strong>Miel</strong></div>
+      <p class="footer-desc">Miel de Kabylie authentique, livré directement de Tizi Ouzou jusqu'à votre porte en France.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#produits">Nos miels</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#origine">Notre terroir</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Commander</h5>
+      <ul>
+        <li><a href="https://wa.me/33745678901">WhatsApp</a></li>
+        <li><a href="tel:+33745678901">+33 7 45 67 89 01</a></li>
+        <li><a href="#">Tizi Ouzou · Algérie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Yamana Miel — Miel de Kabylie</span>
+    <span>Fait avec ❤️ depuis le Djurdjura</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.produit-card, .why-point, .temoignage, .fact-box, .cert-row').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity 0.55s ${i * 0.07}s ease, transform 0.55s ${i * 0.07}s ease`;
+    reveal.observe(el);
+  });
+</script>
+</body>
+</html>
